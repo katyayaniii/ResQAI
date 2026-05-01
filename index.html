@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ResQAI</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- SVG icon sprite — hidden, referenced with <use> -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="ic-hex" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2.5 L21 7.5 L21 16.5 L12 21.5 L3 16.5 L3 7.5 Z"/>
+  </symbol>
+  <symbol id="ic-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/>
+  </symbol>
+  <symbol id="ic-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+  </symbol>
+  <symbol id="ic-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="7" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>
+  </symbol>
+  <symbol id="ic-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2L3 7v5c0 5 3.9 9.7 9 11 5.1-1.3 9-6 9-11V7z"/>
+  </symbol>
+  <symbol id="ic-cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2v20M2 12h20"/>
+  </symbol>
+  <symbol id="ic-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/>
+  </symbol>
+  <symbol id="ic-bar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 3v18h18"/><path d="M7 16l4-4 4 4 4-6"/>
+  </symbol>
+  <symbol id="ic-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+  </symbol>
+  <symbol id="ic-aid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+  </symbol>
+  <symbol id="ic-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+  </symbol>
+  <symbol id="ic-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+  </symbol>
+  <symbol id="ic-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+  </symbol>
+  <symbol id="ic-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.62 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l.95-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+  </symbol>
+  <symbol id="ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+    <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+  </symbol>
+  <symbol id="ic-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+  </symbol>
+  <symbol id="ic-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+  </symbol>
+  <symbol id="ic-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>
+  </symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="20 6 9 17 4 12"/>
+  </symbol>
+  <symbol id="ic-ambulance" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 17H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h10l5 5v6a1 1 0 0 1-1 1h-2"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/><path d="M8 10V7m0 0V4m0 3H5m3 0h3"/>
+  </symbol>
+  <symbol id="ic-fire" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2c0 0-4 4-4 8a4 4 0 0 0 8 0c0-2-1-4-1-4s-1 2-3 2c-1.1 0-2-.9-2-2 0-2 2-4 2-4z"/>
+    <path d="M12 14a6 6 0 0 1-6 6h12a6 6 0 0 1-6-6z"/>
+  </symbol>
+  <symbol id="ic-police" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2l2 4h4l-3 3 1 5-4-2-4 2 1-5-3-3h4z"/><rect x="8" y="18" width="8" height="4" rx="1"/>
+  </symbol>
+  <symbol id="ic-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+  </symbol>
+  <symbol id="ic-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+  </symbol>
+  <symbol id="ic-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+  </symbol>
+  <symbol id="ic-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/>
+    <line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
+  </symbol>
+  <symbol id="ic-question" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+  </symbol>
+  <symbol id="ic-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="9" y1="18" x2="15" y2="18"/><line x1="10" y1="22" x2="14" y2="22"/>
+    <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/>
+  </symbol>
+</svg>
+
+
+<!-- ═══════════════════════════════════
+     AUTH PAGE  (Login + Sign Up)
+════════════════════════════════════ -->
+<div id="auth-page" class="page active">
+  <div class="auth-bg"></div>
+  <div class="auth-container">
+
+    <!-- Brand -->
+    <div class="auth-logo">
+      <div class="logo-anim">
+        <svg class="logo-hex"><use href="#ic-hex"/></svg>
+        <span class="logo-plus">+</span>
+      </div>
+      <div class="auth-brand-wrap">
+        <div class="auth-brand">ResQ<span>AI</span></div>
+        <div class="auth-tagline">Emergency Response System</div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tab-login"  onclick="showTab('login')">Sign In</button>
+      <button class="auth-tab"        id="tab-signup" onclick="showTab('signup')">Create Account</button>
+    </div>
+
+    <!-- ── LOGIN CARD ── -->
+    <div class="auth-card" id="login-card">
+      <div class="auth-card-header">
+        <h1>Welcome Back</h1>
+        <p>Sign in to access the emergency dashboard</p>
+      </div>
+
+      <div class="form-group">
+        <label>Email Address</label>
+        <div class="input-wrap">
+          <svg class="input-ico"><use href="#ic-mail"/></svg>
+          <input type="email" id="l-email" placeholder="you@example.com" autocomplete="email"/>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <div class="input-wrap">
+          <svg class="input-ico"><use href="#ic-lock"/></svg>
+          <input type="password" id="l-password" placeholder="Enter your password" autocomplete="current-password"/>
+          <button class="eye-btn" type="button" onclick="togglePw('l-password',this)" tabindex="-1">
+            <svg><use href="#ic-eye"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="l-error" class="form-error hidden"></div>
+
+      <!-- Remember Me row -->
+      <div class="remember-row">
+        <label class="remember-label">
+          <input type="checkbox" id="l-remember"/>
+          <span class="custom-check">
+            <svg class="check-ico"><use href="#ic-check"/></svg>
+          </span>
+          Remember me
+        </label>
+        <button class="link-btn forgot-btn" type="button" onclick="alert('Password reset is not available in this demo.')">Forgot password?</button>
+      </div>
+
+      <button class="btn-auth" onclick="doLogin()">
+        <svg class="btn-ico"><use href="#ic-shield"/></svg>
+        Sign In
+      </button>
+
+      <div class="auth-switch-hint">
+        Don't have an account?
+        <button class="link-btn" onclick="showTab('signup')">Create one free</button>
+      </div>
+    </div>
+
+
+    <!-- ── SIGN UP CARD ── -->
+    <div class="auth-card hidden" id="signup-card">
+      <div class="auth-card-header">
+        <h1>Create Account</h1>
+        <p>Join ResQAI and get instant emergency guidance</p>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <div class="input-wrap">
+            <svg class="input-ico"><use href="#ic-user"/></svg>
+            <input type="text" id="s-fname" placeholder="First name" autocomplete="given-name"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <div class="input-wrap">
+            <svg class="input-ico"><use href="#ic-user"/></svg>
+            <input type="text" id="s-lname" placeholder="Last name" autocomplete="family-name"/>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Email Address</label>
+        <div class="input-wrap">
+          <svg class="input-ico"><use href="#ic-mail"/></svg>
+          <input type="email" id="s-email" placeholder="you@example.com" autocomplete="email"/>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <div class="input-wrap">
+          <svg class="input-ico"><use href="#ic-lock"/></svg>
+          <input type="password" id="s-password" placeholder="Minimum 6 characters" autocomplete="new-password" oninput="checkStrength(this.value)"/>
+          <button class="eye-btn" type="button" onclick="togglePw('s-password',this)" tabindex="-1">
+            <svg><use href="#ic-eye"/></svg>
+          </button>
+        </div>
+        <div class="pw-strength-bar"><div class="pw-strength-fill" id="pw-fill"></div></div>
+        <div class="pw-strength-label" id="pw-label"></div>
+      </div>
+
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <div class="input-wrap">
+          <svg class="input-ico"><use href="#ic-lock"/></svg>
+          <input type="password" id="s-confirm" placeholder="Re-enter your password" autocomplete="new-password"/>
+          <button class="eye-btn" type="button" onclick="togglePw('s-confirm',this)" tabindex="-1">
+            <svg><use href="#ic-eye"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Your Role <span class="optional">(optional)</span></label>
+        <div class="input-wrap">
+          <svg class="input-ico"><use href="#ic-shield"/></svg>
+          <select id="s-role">
+            <option value="Medical Professional">Medical Professional</option>
+            <option value="General User">General User</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="terms-row">
+        <input type="checkbox" id="s-terms"/>
+        <label for="s-terms">
+          I agree to the <span class="terms-link">Terms of Service</span> and understand ResQAI is a demo tool only.
+        </label>
+      </div>
+
+      <div id="s-error" class="form-error hidden"></div>
+
+      <button class="btn-auth" onclick="doSignup()">
+        <svg class="btn-ico"><use href="#ic-check"/></svg>
+        Create Account
+      </button>
+
+      <div class="auth-switch-hint">
+        Already have an account?
+        <button class="link-btn" onclick="showTab('login')">Sign in here</button>
+      </div>
+    </div>
+
+    <p class="auth-footer">
+      <svg style="width:13px;height:13px;vertical-align:-2px;margin-right:5px;stroke:currentColor;fill:none;stroke-width:1.8"><use href="#ic-warn"/></svg>
+      ResQAI supports emergency decision-making only. Always call 112 in a real emergency.
+    </p>
+
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════
+     MAIN DASHBOARD
+════════════════════════════════════ -->
+<div id="main-page" class="page">
+
+  <header class="header">
+    <div class="header-left">
+      <div class="header-logo-anim">
+        <svg class="h-hex"><use href="#ic-hex"/></svg>
+        <span class="h-plus">+</span>
+      </div>
+      <div class="header-brand-wrap">
+        <div class="header-brand">ResQ<span>AI</span></div>
+        <div class="header-sub">Emergency Response System</div>
+      </div>
+    </div>
+
+    <div class="header-center">
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        AI System Online
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="profile-chip">
+        <div class="profile-avatar" id="profile-avatar">U</div>
+        <div class="profile-info">
+          <div class="profile-name" id="profile-name">User</div>
+          <div class="profile-role" id="profile-role">Emergency Responder</div>
+        </div>
+      </div>
+      <button class="btn-logout" onclick="doLogout()">
+        <svg class="btn-ico-sm"><use href="#ic-logout"/></svg>
+        Sign Out
+      </button>
+    </div>
+  </header>
+
+  <!-- Info banner -->
+  <div class="info-banner">
+    <svg class="banner-ico"><use href="#ic-info"/></svg>
+    <span><strong>How to use:</strong> Describe the emergency situation in plain words below. ResQAI will detect the risk level and give you step-by-step first aid guidance. Use the quick example buttons to get started.</span>
+  </div>
+
+  <!-- Main grid -->
+  <div class="main-grid">
+
+    <!-- LEFT -->
+    <div class="col">
+
+      <!-- Input card -->
+      <div class="card">
+        <div class="card-head">
+          <svg class="card-ico"><use href="#ic-edit"/></svg>
+          <span class="card-head-title">Describe the Situation</span>
+        </div>
+        <div class="card-body">
+          <label class="field-label" for="symptom-input">Write what is happening in plain words:</label>
+          <textarea id="symptom-input" rows="6"
+            placeholder="E.g. 'The person is unconscious and not breathing...' or 'Small cut on hand with minor bleeding...'"
+          ></textarea>
+          <div class="char-count" id="char-count">0 / 500 characters</div>
+
+          <div class="examples-block">
+            <div class="examples-label">Quick examples — click to try:</div>
+            <div class="chips-row">
+              <button class="chip" onclick="fillExample('Person is unconscious and not breathing, no pulse detected')">
+                <svg class="chip-ico"><use href="#ic-cross"/></svg>Cardiac Arrest
+              </button>
+              <button class="chip" onclick="fillExample('Severe allergic reaction, throat swelling, cannot breathe properly')">
+                <svg class="chip-ico"><use href="#ic-alert"/></svg>Severe Allergy
+              </button>
+              <button class="chip" onclick="fillExample('Possible broken arm after fall, swollen and very painful')">
+                <svg class="chip-ico"><use href="#ic-aid"/></svg>Fracture
+              </button>
+              <button class="chip" onclick="fillExample('High fever above 103 degrees, vomiting, very dizzy')">
+                <svg class="chip-ico"><use href="#ic-warn"/></svg>High Fever
+              </button>
+              <button class="chip" onclick="fillExample('Small cut on finger with minor bleeding')">
+                <svg class="chip-ico"><use href="#ic-cross"/></svg>Minor Cut
+              </button>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn-primary" id="analyze-btn" onclick="analyzeRisk()">
+              <svg class="btn-ico"><use href="#ic-search"/></svg>
+              Analyze Emergency
+            </button>
+            <button class="btn-ghost" onclick="clearAll()">
+              <svg class="btn-ico"><use href="#ic-close"/></svg>
+              Clear
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Risk card -->
+      <div class="card">
+        <div class="card-head">
+          <svg class="card-ico"><use href="#ic-bar"/></svg>
+          <span class="card-head-title">Risk Assessment</span>
+        </div>
+        <div class="card-body">
+          <div id="risk-display" class="idle-state">
+            <svg class="idle-ico-svg"><use href="#ic-bar"/></svg>
+            <div class="idle-text">Risk level will appear here after you click Analyze</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT -->
+    <div class="col">
+
+      <!-- Detection result -->
+      <div class="card">
+        <div class="card-head">
+          <svg class="card-ico"><use href="#ic-search"/></svg>
+          <span class="card-head-title">Detection Result</span>
+        </div>
+        <div class="card-body" id="response-body">
+          <div class="idle-state">
+            <svg class="idle-ico-svg"><use href="#ic-chat"/></svg>
+            <div class="idle-text">Your detection result will appear here. Describe the emergency and click <strong>Analyze Emergency</strong>.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- First aid -->
+      <div class="card">
+        <div class="card-head">
+          <svg class="card-ico"><use href="#ic-aid"/></svg>
+          <span class="card-head-title">First Aid Steps</span>
+        </div>
+        <div class="card-body" id="firstaid-body">
+          <div class="idle-state">
+            <svg class="idle-ico-svg"><use href="#ic-list"/></svg>
+            <div class="idle-text">Step-by-step first aid instructions will appear here after analysis.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kill switch -->
+      <div class="card card-danger">
+        <div class="card-head">
+          <svg class="card-ico danger-ico"><use href="#ic-zap"/></svg>
+          <span class="card-head-title">Emergency Override</span>
+          <span class="kill-badge">KILL SWITCH</span>
+        </div>
+        <div class="card-body">
+          <p class="danger-desc">If this is a critical life-threatening emergency, press the button below to get all emergency contact numbers immediately.</p>
+          <button class="btn-danger" onclick="activateOverride()">
+            <svg class="btn-ico"><use href="#ic-zap"/></svg>
+            Activate Emergency Override
+          </button>
+          <div id="override-inline" class="override-inline hidden">
+            <svg class="btn-ico"><use href="#ic-alert"/></svg>
+            Emergency Override Activated — Call 112 immediately!
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="disclaimer">
+    <svg class="disc-ico"><use href="#ic-alert"/></svg>
+    <span><strong>Disclaimer:</strong> ResQAI is a decision-support tool only and is <strong>NOT</strong> a replacement for professional medical advice or emergency services. Always call <strong>112</strong> (India) or your local emergency number in any life-threatening situation.</span>
+  </footer>
+
+</div><!-- /main-page -->
+
+
+<!-- ═══════════════════════════════════
+     EMERGENCY OVERLAY
+════════════════════════════════════ -->
+<div id="override-overlay" class="overlay hidden">
+  <div class="overlay-box">
+    <div class="overlay-top">
+      <svg class="overlay-icon-svg"><use href="#ic-zap"/></svg>
+      <h2>Emergency Override Activated</h2>
+      <p>Take immediate action. Contact emergency services now.</p>
+    </div>
+    <div class="overlay-numbers">
+      <div class="em-card red">
+        <svg class="em-ico"><use href="#ic-phone"/></svg>
+        <div class="em-label">India Emergency</div>
+        <div class="em-num">112</div>
+      </div>
+      <div class="em-card red">
+        <svg class="em-ico"><use href="#ic-ambulance"/></svg>
+        <div class="em-label">Ambulance</div>
+        <div class="em-num">108</div>
+      </div>
+      <div class="em-card">
+        <svg class="em-ico"><use href="#ic-fire"/></svg>
+        <div class="em-label">Fire Brigade</div>
+        <div class="em-num">101</div>
+      </div>
+      <div class="em-card">
+        <svg class="em-ico"><use href="#ic-police"/></svg>
+        <div class="em-label">Police</div>
+        <div class="em-num">100</div>
+      </div>
+    </div>
+    <button class="btn-dismiss" onclick="dismissOverride()">
+      <svg class="btn-ico"><use href="#ic-check"/></svg>
+      I Understand — Close
+    </button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
